@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: API Usuarios
+  version: 1.0.0
+  description: API-first demo using Spring Boot
+
+paths:
+  /api/v1/usuarios/{id}:
+    get:
+      summary: Obtener usuario por id
+      operationId: getUsuarioById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/usuarios:
+    post:
+      summary: Crear usuario
+      operationId: createUsuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Usuario'
+      responses:
+        '201':
+          description: Usuario creado
+        '400':
+          description: Petición inválida
+
+components:
+  schemas:
+    Usuario:
+      type: object
+      required: [nombre, email]
+      properties:
+        id:
+          type: integer
+        nombre:
+          type: string
+        email:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
